@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Menu</title>
+
+  <!-- FONTS -->
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Archivo+Narrow:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Archivo Narrow', sans-serif;
+      background: #f5f5f5;
+    }
+
+    /* HEADER */
+    .menu-header {
+      text-align: center;
+      padding: 60px 20px 20px;
+      background: white;
+    }
+
+    .menu-header .eyebrow {
+      font-size: 0.9rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .menu-header h1 {
+      font-family: 'Antonio', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      letter-spacing: -2px;
+      text-transform: uppercase;
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-size: 28px;
+      margin: 30px 40px 10px;
+      color: #ff4d4d;
+      text-transform: uppercase;
+    }
+
+    /* GRID */
+    .dish-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 20px 40px;
+    }
+
+    /* CARD */
+    .dish-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    .dish-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .dish-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .dish-card h3 {
+      padding: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="menu-header">
+  <p class="eyebrow">Category</p>
+  <h1 id="title"></h1>
+</div>
+
+<div id="dishContainer"></div>
+
+<script>
+const DATA = {
+
+  indian: {
+    "Tiffins": [
+      { name: "IDLY", img: "images/IDLY.jpg" },
+      { name: "VADA", img: "images/VADA.jpg" },
+      { name: "PLAIN DOSA", img: "images/DOSA.jpg" },
+      { name: "MASALA DOSA", img: "images/MASALA DOSA.jpg" },
+      { name: "BUTTER DOSA", img: "images/BUTTER DOSA.jpg" },
+      { name: "RAVA DOSA", img: "images/rava.jpg" },
+      { name: "PESARATTU", img: "images/pesarattu.jpg" },
+      { name: "UPMA", img: "images/UPMA.jpg" }
+    ],
+
+    "Main Course": [
+      { name: "CHICKEN BIRYANI", img: "images/CHICKEN BIRYANI.jpg" },
+      { name: "MUTTON BIRYANI", img: "images/MUTTON BIRYANI.jpg" },
+      { name: "VEG BIRYANI", img: "images/VEG BIRYANI.jpg" },
+      { name: "PRAWNS BIRYANI", img: "images/PRAWNS BIRYANI.jpg" },
+      { name: "ULAVACHARU BIRYANI", img: "images/ULAVACHARU BIRYANI.jpg" },
+      { name: "PANEER BIRYANI", img: "images/PANEER BIRYANI.jpg" },
+  ],
+  "Curries":[
+      { name: "BUTTER CHICKEN", img: "images/BUTTER CHICKEN.jpg" },
+      { name: "CHICKEN CURRY", img: "images/chicken_curry.jpg" },
+      { name: "MUTTON CURRY", img: "images/mutton_curry.jpg" }
+    ],
+
+    "Breads": [
+      { name: "BUTTER NAAN", img: "images/BUTTER NAAN.jpg" },
+      { name: "GARLIC NAAN", img: "images/GARLIC NAAN.jpg" },
+      { name: "ROTI", img: "images/ROTI.jpg" },
+      { name: "PARATHA", img: "images/paratha.jpg" },
+      { name: "LACCHA PARATHA", img: "images/laccha.jpg" }
+    ]
+  },
+
+  japanese: {
+    "Noodles & Rice": [
+      { name: "RAMEN", img: "images/ramen.jpg" },
+      { name: "UDON", img: "images/udon.jpg" },
+      { name: "SOBA", img: "images/soba.jpg" },
+      { name: "FRIED RICE", img: "images/friedrice.jpg" },
+      { name: "ONIGIRI", img: "images/onigiri.jpg" }
+    ],
+
+    "Main Dishes": [
+      { name: "SUSHI", img: "images/sushi.jpg" },
+      { name: "TEMPURA", img: "images/tempura.jpg" },
+      { name: "KATSU CURRY", img: "images/katsu.jpg" },
+      { name: "TERIYAKI CHICKEN", img: "images/teriyaki.jpg" },
+      { name: "SHABU SHABU", img: "images/shabu.jpg" },
+      { name: "TONKATSU", img: "images/tonkatsu.jpg" }
+    ],
+
+    "Street Food": [
+      { name: "TAKOYAKI", img: "images/takoyaki.jpg" },
+      { name: "OKONOMIYAKI", img: "images/okonomiyaki.jpg" },
+      { name: "GYOZA", img: "images/gyoza.jpg" },
+      { name: "YAKITORI", img: "images/yakitori.jpg" }
+    ],
+
+    "Soups & Desserts": [
+      { name: "MISO SOUP", img: "images/miso.jpg" },
+      { name: "MATCHA CAKE", img: "images/matcha.jpg" },
+      { name: "MOCHI", img: "images/mochi.jpg" }
+    ]
+  },
+
+  continental: {
+    "Breakfast": [
+      { name: "PANCAKES", img: "images/pancakes.jpg" },
+      { name: "WAFFLES", img: "images/waffles.jpg" },
+      { name: "OMELETTE", img: "images/omelette.jpg" },
+      { name: "TOAST", img: "images/toast.jpg" }
+    ],
+
+    "Main Course": [
+      { name: "PASTA ALFREDO", img: "images/alfredo.jpg" },
+      { name: "SPAGHETTI", img: "images/spaghetti.jpg" },
+      { name: "LASAGNA", img: "images/lasagna.jpg" },
+      { name: "PIZZA", img: "images/pizza.jpg" },
+      { name: "STEAK", img: "images/steak.jpg" },
+      { name: "GRILLED CHICKEN", img: "images/grilled.jpg" }
+    ],
+
+    "Snacks": [
+      { name: "BURGER", img: "images/burger.jpg" },
+      { name: "FRIES", img: "images/fries.jpg" },
+      { name: "GARLIC BREAD", img: "images/garlicbread.jpg" },
+      { name: "SANDWICH", img: "images/sandwich.jpg" }
+    ],
+
+    "Soups & Salads": [
+      { name: "CAESAR SALAD", img: "images/caesar.jpg" },
+      { name: "MUSHROOM SOUP", img: "images/mushroom.jpg" },
+      { name: "VEG SALAD", img: "images/salad.jpg" }
+    ],
+
+    "Desserts": [
+      { name: "BROWNIE", img: "images/brownie.jpg" },
+      { name: "ICE CREAM", img: "images/icecream.jpg" },
+      { name: "CHEESECAKE", img: "images/cheesecake.jpg" }
+    ]
+  }
+ 
+};
+
+// GET CATEGORY
+const params = new URLSearchParams(window.location.search);
+const category = params.get("category");
+
+const title = document.getElementById("title");
+const container = document.getElementById("dishContainer");
+
+// CHECK
+if (!category || !DATA[category]) {
+  title.innerText = "Invalid Category ❌";
+} else {
+  title.innerText = category.toUpperCase() + " MENU";
+
+  const categoryData = DATA[category];
+
+  for (let section in categoryData) {
+
+    // SECTION TITLE
+    const sectionTitle = document.createElement("h2");
+    sectionTitle.className = "section-title";
+    sectionTitle.innerText = section;
+    container.appendChild(sectionTitle);
+
+    // GRID
+    const grid = document.createElement("div");
+    grid.className = "dish-grid";
+
+    categoryData[section].forEach(dish => {
+      const card = document.createElement("div");
+      card.className = "dish-card";
+
+      card.innerHTML = `
+        <img src="${dish.img}" alt="${dish.name}">
+        <h3>${dish.name}</h3>
+      `;
+card.onclick = () => {
+  window.location.href = `dish.html?name=${encodeURIComponent(dish.name)}`;
+};
+      grid.appendChild(card);
+    });
+
+    container.appendChild(grid);
+  }
+}
+</script>
+
+</body>
+</html>

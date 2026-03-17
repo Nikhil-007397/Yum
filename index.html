@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NICE COOKING</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Archivo+Narrow:wght@500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<!-- Chat Button -->
+<div id="chatbot-button">💬</div>
+
+<!-- Chatbox -->
+<div id="chatbot-container" class="hidden">
+    <div id="chat-header">AI Assistant</div>
+    
+    <div id="chat-messages"></div>
+    
+    <div id="chat-input-area">
+        <input type="text" id="user-input" placeholder="Ask something..." />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+<body>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <canvas id="ambient-canvas"></canvas>
+  <canvas id="main-canvas"></canvas>
+
+  <div class="hero-text">
+    <h1>HUNGRY FOR MORE</h1>
+  </div>
+</section>
+
+<!-- P1 -->
+<section class="section intro">
+  <p class="eyebrow">First Look</p>
+  <h2>AI-BASED RECIPE STANDARDIZATION SYSTEM</h2>
+  <p class="desc">
+    Transform cooking into a precise, repeatable experience using AI-driven measurements and flavor prediction.
+  </p>
+  <div class="buttons">
+    <button>Explore</button>
+    <button>Try Now</button>
+  </div>
+</section>
+
+<!-- P2 -->
+<section class="section carousel">
+  <h3>Best of CHEF</h3>
+  <div class="slider" id="slider">
+    <div class="card">Pattar ka gosh<br></div>
+    <div class="card">Mutton biryani<br></div>
+    <div class="card">Lasagnya<br></div>
+  </div>
+</section>
+
+<!-- P3 -->
+<section class="banner">
+  <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" />
+  <h2>STEP INTO WHAT FEELS GOOD</h2>
+</section>
+<section class="essentials">
+  <div class="grid">
+
+   <div class="item">
+  <img src="images/indian.jpeg" alt="Indian Food">
+  <button onclick="goToCategory('indian')">INDIAN</button>
+</div>
+
+<div class="item">
+  <img src="images/japanese.jpeg" alt="Japanese Food">
+  <button onclick="goToCategory('japanese')">JAPANESE</button>
+</div>
+
+<div class="item">
+  <img src="images/continetal.jpeg" alt="Continental Food">
+  <button onclick="goToCategory('continental')">CONTINENTAL</button>
+</div>
+
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div>Company</div>
+  <div>Recipes</div>
+  <div>Ingredients</div>
+  <div>More...</div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

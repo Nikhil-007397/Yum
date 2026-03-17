@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Recipe Details</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Archivo+Narrow:wght@500&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Archivo Narrow', sans-serif;
+  background: linear-gradient(135deg,#ffecd2,#fcb69f);
+}
+
+.header {
+  text-align: center;
+  padding: 40px;
+  background: black;
+  color: white;
+}
+
+.header h1 {
+  font-family: 'Antonio';
+  font-size: 45px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2 {
+  color: #ff4d4d;
+}
+
+ul li, ol li {
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+ol {
+  padding-left: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1 id="dishName"></h1>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h2>Ingredients</h2>
+<ul id="ingredients"></ul>
+</div>
+
+<div class="card">
+<h2>Cooking Process</h2>
+<ol id="steps"></ol>
+</div>
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const dishName = params.get("name");
+document.getElementById("dishName").innerText = dishName;
+
+// 🔥 MASTER DATABASE (FULL CHEF LEVEL)
+const RECIPES = {
+
+"IDLY":{
+ingredients:[
+"2 cups idli rice","1 cup urad dal","½ tsp methi seeds","Salt","Water"
+],
+steps:[
+"Soak rice and dal separately for 6 hours",
+"Grind to smooth batter",
+"Ferment overnight",
+"Pour into molds",
+"Steam for 12 minutes"
+]
+},
+
+"VADA":{
+ingredients:[
+"1 cup urad dal","Onion","Green chilies","Curry leaves","Salt","Oil"
+],
+steps:[
+"Soak dal 4 hours",
+"Grind thick batter",
+"Add spices",
+"Shape into donuts",
+"Deep fry until golden"
+]
+},
+
+"PLAIN DOSA":{
+ingredients:["Dosa batter","Oil"],
+steps:[
+"Heat pan","Spread batter thin","Add oil","Cook both sides"
+]
+},
+
+"MASALA DOSA":{
+ingredients:[
+"Dosa batter","Potatoes","Onion","Mustard seeds","Curry leaves"
+],
+steps:[
+"Prepare potato masala",
+"Spread dosa",
+"Add filling",
+"Fold and serve"
+]
+},
+
+"BUTTER DOSA":{
+ingredients:["Dosa batter","Butter"],
+steps:[
+"Spread batter","Add butter generously","Cook crispy"
+]
+},
+
+"RAVA DOSA":{
+ingredients:["Rava","Rice flour","Onion","Cumin","Salt"],
+steps:[
+"Prepare thin batter","Pour on hot pan","Cook crisp"
+]
+},
+
+"PESARATTU":{
+ingredients:["Green gram","Ginger","Chilies"],
+steps:[
+"Soak dal","Grind batter","Cook like dosa"
+]
+},
+
+"UPMA":{
+ingredients:["Rava","Water","Onion","Mustard seeds"],
+steps:[
+"Roast rava","Boil water","Mix and cook"
+]
+},
+
+"CHICKEN BIRYANI":{
+ingredients:[
+"500g chicken","2 cups rice","Curd","Spices","Onions"
+],
+steps:[
+"Marinate chicken",
+"Cook rice 70%",
+"Layer chicken + rice",
+"Cook dum 20 mins"
+]
+},
+
+"MUTTON BIRYANI":{
+ingredients:[
+"500g mutton","Rice","Curd","Spices"
+],
+steps:[
+"Cook mutton","Prepare rice","Layer and dum cook"
+]
+},
+
+"VEG BIRYANI":{
+ingredients:["Rice","Vegetables","Spices"],
+steps:[
+"Cook veggies","Mix rice","Cook dum"
+]
+},
+
+"PRAWNS BIRYANI":{
+ingredients:["Prawns","Rice","Spices"],
+steps:[
+"Cook prawns","Mix with rice","Steam"
+]
+},
+
+"ULAVACHARU BIRYANI":{
+ingredients:["Rice","Ulavacharu","Chicken"],
+steps:[
+"Cook chicken",
+"Add ulavacharu",
+"Mix with rice"
+]},
+
+"PANEER BIRYANI":{
+ingredients:["Paneer","Rice","Spices"],
+steps:[
+"Cook paneer masala","Mix with rice","Steam"
+]
+},
+
+
+"BUTTER CHICKEN":{
+ingredients:["Chicken","Butter","Cream","Tomato"],
+steps:[
+"Cook chicken","Prepare gravy","Mix and simmer"
+]
+},
+
+"CHICKEN CURRY":{
+ingredients:["Chicken","Onion","Spices"],
+steps:[
+"Fry onions","Add chicken","Cook gravy"
+]
+},
+
+"MUTTON CURRY":{
+ingredients:["Mutton","Spices"],
+steps:[
+"Cook mutton","Add spices","Simmer"
+]
+},
+
+"BUTTER NAAN":{
+ingredients:["Flour","Butter","Yeast"],
+steps:[
+"Prepare dough",
+"Roll naan",
+"Cook and apply butter"
+]},
+
+"GARLIC NAAN":{
+ingredients:["Flour","Garlic","Butter"],
+steps:[
+"Prepare dough",
+"Add garlic",
+"Cook naan"
+]},
+
+"ROTI":{
+ingredients:["Wheat flour","Water"],
+steps:[
+"Knead dough","Roll","Cook on pan"
+]
+},
+
+"PARATHA":{
+ingredients:["Flour","Oil"],
+steps:[
+"Roll layered dough","Cook with oil"
+]
+},
+
+"LACCHA PARATHA":{
+ingredients:["Flour","Butter"],
+steps:[
+"Layer dough","Cook crispy"
+]
+},
+
+"RAMEN":{
+ingredients:["Noodles","Broth","Egg"],
+steps:[
+"Boil broth","Cook noodles","Serve with toppings"
+]
+},
+
+"UDON":{
+ingredients:["Udon noodles","Broth"],
+steps:[
+"Cook noodles",
+"Add broth",
+"Serve"
+]},
+
+"SOBA":{
+ingredients:["Soba noodles","Sauce"],
+steps:[
+"Boil noodles",
+"Add sauce",
+"Serve"
+]},
+
+"FRIED RICE":{
+ingredients:["Rice","Vegetables","Soy sauce"],
+steps:[
+"Heat oil",
+"Add vegetables",
+"Mix rice and fry"
+]},
+
+"ONIGIRI":{
+ingredients:["Rice","Salt"],
+steps:[
+"Cook rice",
+"Shape into balls",
+"Wrap seaweed"
+]},
+
+"SUSHI":{
+ingredients:["Rice","Fish","Seaweed"],
+steps:[
+"Prepare rice","Roll sushi","Cut pieces"
+]
+},
+
+"TEMPURA":{
+ingredients:["Vegetables","Batter"],
+steps:[
+"Dip veggies","Deep fry crispy"
+]
+},
+
+"KATSU CURRY":{
+ingredients:["Chicken","Curry sauce"],
+steps:[
+"Fry chicken","Serve with curry"
+]
+},
+
+"TERIYAKI CHICKEN":{
+ingredients:["Chicken","Soy sauce"],
+steps:[
+"Cook chicken","Add sauce","Glaze"
+]
+},
+
+"SHABU SHABU":{
+ingredients:["Meat","Vegetables","Broth"],
+steps:[
+"Boil broth",
+"Cook ingredients",
+"Serve hot"
+]},
+
+"TONKATSU":{
+ingredients:["Pork","Breadcrumbs"],
+steps:[
+"Coat pork","Deep fry"
+]
+},
+
+"TAKOYAKI":{
+ingredients:["Octopus","Flour","Egg"],
+steps:[
+"Prepare batter",
+"Cook in mold",
+"Serve"
+]},
+
+"OKONOMIYAKI":{
+ingredients:["Cabbage","Flour","Egg"],
+steps:[
+"Mix ingredients",
+"Cook pancake"
+]},
+
+"GYOZA":{
+ingredients:["Dough","Filling"],
+steps:[
+"Prepare filling",
+"Fill dumplings",
+"Cook"
+]},
+
+"YAKITORI":{
+ingredients:["Chicken","Sauce"],
+steps:[
+"Skewer chicken",
+"Grill"
+]},
+
+"MISO SOUP":{
+ingredients:["Miso paste","Tofu"],
+steps:[
+"Boil water",
+"Add miso",
+"Serve"
+]},
+
+"MATCHA CAKE":{
+ingredients:["Flour","Matcha","Sugar"],
+steps:[
+"Mix ingredients",
+"Bake"
+]},
+
+"MOCHI":{
+ingredients:["Rice flour","Sugar"],
+steps:[
+"Mix dough",
+"Steam",
+"Shape"
+]},
+
+"PANCAKES":{
+ingredients:["Flour","Milk","Egg"],
+steps:[
+"Prepare batter",
+"Cook on pan"
+]},
+
+"WAFFLES":{
+ingredients:["Flour","Milk","Egg"],
+steps:[
+"Prepare batter",
+"Cook in waffle maker"
+]},
+
+"OMELET":{
+ingredients:["Eggs","Salt"],
+steps:[
+"Beat eggs",
+"Cook on pan"
+]},
+
+"TOAST":{
+ingredients:["Bread","Butter"],
+steps:[
+"Toast bread",
+"Apply butter"
+]},
+
+"PASTA ALFREDO":{
+ingredients:["Pasta","Cream","Cheese"],
+steps:[
+"Boil pasta","Make sauce","Mix"
+]
+},
+
+"SPAGHETTI":{
+ingredients:["Spaghetti","Tomato sauce"],
+steps:[
+"Cook pasta","Add sauce"
+]
+},
+
+"LASAGNA":{
+ingredients:["Pasta sheets","Cheese"],
+steps:[
+"Layer pasta",
+"Bake"
+]},
+
+"PIZZA":{
+ingredients:["Base","Cheese","Sauce"],
+steps:[
+"Assemble pizza",
+"Bake"
+]},
+
+"STEAK":{
+ingredients:["Meat","Salt"],
+steps:[
+"Season meat",
+"Grill"
+]},
+
+"GRILLED CHICKEN":{
+ingredients:["Chicken","Spices"],
+steps:[
+"Marinate",
+"Grill"
+]},
+
+"BURGER":{
+ingredients:["Buns","Patty","Cheese"],
+steps:[
+"Cook patty","Assemble burger"
+]
+},
+
+"FRIES":{
+ingredients:["Potatoes","Oil"],
+steps:[
+"Cut","Fry","Salt"
+]
+},
+
+
+"GARLIC BREAD":{
+ingredients:["Bread","Garlic","Butter"],
+steps:[
+"Apply garlic butter",
+"Bake"
+]},
+
+"SANDWICH":{
+ingredients:["Bread","Filling"],
+steps:[
+"Add filling",
+"Assemble"
+]},
+
+"CAESAR SALAD":{
+ingredients:["Lettuce","Cheese","Dressing"],
+steps:[
+"Mix ingredients",
+"Serve"
+]},
+
+"MUSHROOM SOUP":{
+ingredients:["Mushroom","Cream"],
+steps:[
+"Cook mushrooms",
+"Blend and boil"
+]},
+
+"VEG SALAD":{
+ingredients:["Vegetables","Salt"],
+steps:[
+"Chop vegetables",
+"Mix and serve"
+]},
+
+"BROWNIE":{
+ingredients:["Chocolate","Flour","Eggs"],
+steps:[
+"Mix","Bake"
+]
+}
+
+};
+
+// DISPLAY
+const recipe = RECIPES[dishName.toUpperCase()];
+const ing = document.getElementById("ingredients");
+const st = document.getElementById("steps");
+
+if(recipe){
+  recipe.ingredients.forEach(i=>{
+    const li=document.createElement("li");
+    li.innerText=i;
+    ing.appendChild(li);
+  });
+
+  recipe.steps.forEach(s=>{
+    const li=document.createElement("li");
+    li.innerText=s;
+    st.appendChild(li);
+  });
+
+}else{
+  ing.innerHTML="<li>Recipe not available</li>";
+  st.innerHTML="<li>Recipe not available</li>";
+}
+
+</script>
+
+</body>
+</html>s
